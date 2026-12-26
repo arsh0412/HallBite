@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HallBite Admin</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div id="adminBlocked" class="login-wrap hidden">
+    <div class="box">
+      <h2>Admin login required</h2>
+      <p class="muted">Sign in as admin to open this page.</p>
+      <a href="index.html" class="btn btn-primary" style="display:inline-block; text-decoration:none; margin-top:8px;">Login</a>
+    </div>
+  </div>
+
+  <div id="adminApp" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <nav class="nav-tabs" aria-label="Admin navigation">
+          <button type="button" class="tab-btn active" data-tab="overview">Overview</button>
+          <button type="button" class="tab-btn" data-tab="menu">Menu Manager</button>
+          <button type="button" class="tab-btn" data-tab="feedback">Feedback</button>
+          <button type="button" class="tab-btn" data-tab="polls">Polls</button>
+        </nav>
+
+        <div class="brand"><span class="accent-text">HALL</span>BITE <span class="muted small">ADMIN</span></div>
+
+        <div class="top-actions">
+          <button type="button" id="adminLogoutBtn" class="btn btn-sm">Log out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-wrap">
+
+      <section id="tab-overview" class="tab-panel">
+        <div class="home-banner" style="margin-bottom: 16px;">
+          <div>
+            <h1>Admin Dashboard</h1>
+          </div>
+        </div>
+
+        <div id="adminStatsGrid" class="stats-grid"></div>
+
+        <h2 class="section-title">Poll results</h2>
+        <div id="adminOverviewPolls"></div>
+
+        <h2 class="section-title">Ratings</h2>
+        <div id="adminRatingSnapshot" class="feedback-grid"></div>
+      </section>
+
+      <section id="tab-menu" class="tab-panel hidden">
+        <h1 class="page-heading">Menu Management</h1>
+
+        <form id="dishForm" class="box" style="margin-bottom: 16px;">
+          <h3 id="dishFormTitle">Add New Dish</h3>
+          <input type="hidden" id="editDishId" />
+
+          <div class="field">
+            <label for="dishDay">Day</label>
+            <select id="dishDay" class="select"></select>
+          </div>
+          <div class="field">
+            <label for="dishMeal">Meal Slot</label>
+            <select id="dishMeal" class="select"></select>
+          </div>
+          <div class="field">
+            <label for="dishType">Food Type</label>
+            <select id="dishType" class="select">
+              <option value="Veg">Veg</option>
+              <option value="Non-Veg">Non-Veg</option>
+              <option value="Special">Special</option>
+              <option value="Dessert">Dessert</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dishName">Dish Name</label>
+            <input id="dishName" class="input" type="text" required />
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="dishSpecial" />
+            Mark as special
+          </label>
+
+          <div style="display:flex; gap:8px;">
+            <button type="submit" id="saveDishBtn" class="btn btn-primary">Add dish</button>
+            <button type="button" id="cancelEditBtn" class="btn hidden">Cancel</button>
+          </div>
+          <p id="dishNotice" class="notice"></p>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>Meal</th>
+                <th>Dish</th>
+                <th>Type</th>
+                <th>Special</th>
+                <th>Rating</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminMenuBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-feedback" class="tab-panel hidden">
+        <h1 class="page-heading">Feedback Management</h1>
+
+        <h2 class="section-title">Feedback Trends</h2>
+        <div id="adminFeedbackTrends" style="margin-bottom: 16px;"></div>
+
+        <div class="day-row" style="justify-content: space-between; align-items: center;">
+          <strong class="muted small">SUBMITTED FEEDBACK</strong>
+          <select id="adminFbFilter" class="select" style="max-width: 180px;">
+            <option value="all">All Status</option>
+            <option value="Pending">Pending</option>
+            <option value="Reviewed">Reviewed</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Message</th>
+                <th>Status</th>
+                <th>Delete</th>
+              </tr>
+            </thead>
+            <tbody id="adminFeedbackBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-polls" class="tab-panel hidden">
+        <h1 class="page-heading">Poll Management</h1>
+
+        <form id="pollForm" class="box" style="margin-bottom: 16px;">
+          <h3>Create New Poll</h3>
+          <div class="field">
+            <label for="pollQuestion">Poll Question</label>
+            <input id="pollQuestion" class="input" type="text" required />
+          </div>
+          <div class="field">
+            <label for="pollOptions">Options (one per line, at least 2)</label>
+            <textarea id="pollOptions" class="textarea" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Create Poll</button>
+          <p id="pollNotice" class="notice"></p>
+        </form>
+
+        <div id="adminPollsList"></div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <span>HallBite Admin</span>
+      <span>Saved in localStorage</span>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

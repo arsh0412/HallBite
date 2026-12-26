@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HallBite - Login</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div id="loginView" class="login-page">
+    <div class="login-wrap">
+      <h1 class="login-title"><span class="accent-text">Hall</span>Bite</h1>
+      <p class="login-motto">SNVH Hall, IIT Kharagpur</p>
+
+      <form id="studentLoginForm" class="login-section">
+        <h2 class="login-role">Student</h2>
+        <div class="field">
+          <label for="studentName">Name</label>
+          <input id="studentName" class="input" type="text" required />
+        </div>
+        <div class="field">
+          <label for="studentRoll">Roll Number</label>
+          <input id="studentRoll" class="input" type="text" placeholder="e.g. 26MF10027" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Enter student portal</button>
+        <p id="studentLoginError" class="error-msg"></p>
+      </form>
+
+      <hr class="login-divider" />
+
+      <form id="adminLoginForm" class="login-section">
+        <h2 class="login-role">Mess Admin</h2>
+        <div class="field">
+          <label for="adminUser">Username</label>
+          <input id="adminUser" class="input" type="text" placeholder="admin" required />
+        </div>
+        <div class="field">
+          <label for="adminPass">Password</label>
+          <input id="adminPass" class="input" type="password" placeholder="password123" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Open dashboard</button>
+        <p id="adminLoginError" class="error-msg"></p>
+      </form>
+    </div>
+
+    <div class="login-photo-side">
+      <div class="scuffed-photo">
+        <img src="images/snvh-gate.jpg" alt="Sister Nivedita Hall of Residence" />
+      </div>
+    </div>
+  </div>
+
+  <div id="studentView" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <nav class="nav-tabs" aria-label="Student navigation">
+          <button type="button" class="tab-btn active" data-tab="home">Home</button>
+          <button type="button" class="tab-btn" data-tab="menu">Mess Menu</button>
+          <button type="button" class="tab-btn" data-tab="meter">Food-O-Meter</button>
+          <button type="button" class="tab-btn" data-tab="community">Comunity</button>
+        </nav>
+
+        <div class="brand"><span class="accent-text">HALL</span>BITE</div>
+
+        <div class="top-actions">
+          <button type="button" id="profileBtn" class="btn btn-sm">Profile</button>
+          <button type="button" id="logoutBtn" class="btn btn-sm">Log out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-wrap">
+
+      <section id="tab-home" class="tab-panel">
+        <div class="home-banner">
+          <div>
+            <h1 id="welcomeHeading">Hi</h1>
+            <p id="welcomeSub" class="muted"></p>
+          </div>
+          <button type="button" id="goTodayMenuBtn" class="btn btn-primary">Today's menu</button>
+        </div>
+
+        <h2 class="section-title">Today's special</h2>
+        <div id="homeSpecialList" class="dish-grid"></div>
+
+        <h2 class="section-title">Top rated</h2>
+        <div id="homeTopRated" class="dish-grid"></div>
+      </section>
+
+      <section id="tab-menu" class="tab-panel hidden">
+        <h1 class="page-heading">Mess Menu</h1>
+
+        <div id="dayButtons" class="day-row" role="group" aria-label="Select day"></div>
+
+        <div class="filter-bar">
+          <input type="search" id="menuSearch" class="input" aria-label="Search dish" />
+          <select id="filterDay" class="select" aria-label="Filter by day">
+            <option value="all">All Days</option>
+          </select>
+          <select id="filterMeal" class="select" aria-label="Filter by meal">
+            <option value="all">All Meals</option>
+          </select>
+          <select id="filterType" class="select" aria-label="Filter by food type">
+            <option value="all">All Types</option>
+            <option value="Veg">Veg</option>
+            <option value="Non-Veg">Non-Veg</option>
+            <option value="Special">Special</option>
+            <option value="Dessert">Dessert</option>
+          </select>
+          <button type="button" id="clearFiltersBtn" class="btn">Clear</button>
+        </div>
+
+        <p id="menuStatus" class="muted small"></p>
+        <div id="menuContainer"></div>
+      </section>
+
+      <section id="tab-meter" class="tab-panel hidden">
+        <h1 class="page-heading">Food-O-Meter</h1>
+
+        <p id="meterMeta" class="muted small" style="margin: 0 0 10px;"></p>
+
+        <div id="meterList" class="meter-list"></div>
+      </section>
+
+      <section id="tab-community" class="tab-panel hidden">
+        <h1 class="page-heading">Community &amp; Feedback</h1>
+
+        <h2 class="section-title">The Great Mess Poll</h2>
+        <div id="pollsContainer"></div>
+
+        <h2 class="section-title">Anonymous Feedback</h2>
+        <form id="feedbackForm" class="box" style="margin-bottom: 14px;">
+          <h3>Submit feedback</h3>
+          <div class="field">
+            <label for="fbText">Suggestion / issue</label>
+            <textarea id="fbText" class="textarea" required></textarea>
+          </div>
+          <p class="muted small" style="margin: 0 0 8px;">Submit feedback anonymously</p>
+          <button type="submit" class="btn btn-primary">Post feedback</button>
+          <p id="fbNotice" class="notice"></p>
+        </form>
+
+        <div class="box">
+          <div class="dish-top" style="margin-bottom: 10px;">
+            <h3 style="margin: 0;">Feedback board</h3>
+          </div>
+          <div id="feedbackBoard"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <span>HallBite - SNVH Hall</span>
+      <span>Saved in localStorage</span>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="scripts.js"></script>
+</body>
+</html>
